@@ -726,6 +726,7 @@ let updateStatus = { state: 'idle' };
 
 function updateText(s) {
   switch (s.state) {
+    case 'off': return 'Automatic updates are off in this build';
     case 'source': return 'Running from the source code: get updates with git pull';
     case 'checking': return 'Checking…';
     case 'latest': return 'You have the latest version';
@@ -741,8 +742,9 @@ function renderUpdate() {
   if (appInfo) $('aboutVersion').textContent = appInfo.version;
   $('updateState').textContent = updateText(s);
   $('updateState').className = `st${s.state === 'ready' || s.state === 'latest' ? ' good' : s.state === 'error' ? ' bad' : ''}`;
-  $('updateCheck').disabled = ['source', 'checking', 'downloading', 'ready'].includes(s.state);
+  $('updateCheck').disabled = ['off', 'source', 'checking', 'downloading', 'ready'].includes(s.state);
   $('updateInstall').hidden = s.state !== 'ready';
+  $('updateHint').hidden = s.state === 'off';
   // the sidebar shows a ready update too, so it's not missed
   els.updateBtn.hidden = s.state !== 'ready';
   els.updateBtn.innerHTML = s.state === 'ready' ? `${svg(ICON.download)}<span>Dinos ASW ${esc(s.version)} is ready · Restart</span>` : '';

@@ -2,7 +2,7 @@
 
 Formerly Hatch. A Windows and Linux desktop app where AIs build things for you. Pick Claude, ChatGPT, Gemini, OpenRouter, any OpenAI-compatible API or a local model (Ollama), describe what you want, and watch it write the files, build them and test them in the chat's own project folder.
 
-**[Download the latest version](https://github.com/DinoJakeYT/dinos-asw/releases/latest)** (Windows 10/11 or Linux, 64-bit). The Windows installer and the Linux AppImage update themselves when a new version comes out.
+**[Download the latest version](https://github.com/DinoJakeYT/dinos-asw/releases/latest)** (Windows 10/11 or Linux, 64-bit). Automatic updates are turned off in this build (`AUTO_UPDATE` in `lib/updater.mjs`).
 
 ## What it does
 
@@ -45,7 +45,7 @@ chmod +x Dinos-ASW-*.AppImage
 ./Dinos-ASW-*.AppImage
 ```
 
-There is also a `.tar.gz` that doesn't update itself. Saving API keys needs a system keyring (GNOME Keyring or KWallet). The Linux build is new and has a few gaps compared with Windows: the raylib install button, screenshots of program windows, and the Win32 C++ templates are Windows only.
+There is also a `.tar.gz`. Saving API keys needs a system keyring (GNOME Keyring or KWallet). The Linux build is new and has a few gaps compared with Windows: the raylib install button, screenshots of program windows, and the Win32 C++ templates are Windows only.
 
 ## Run it from the source code
 
@@ -69,7 +69,7 @@ npm version patch
 npm run release
 ```
 
-`npm version patch` (or `minor` / `major`) bumps the version, commits it and tags it. `npm run release` builds the installer, pushes the code and the tag, and creates the GitHub release with the installer and `latest.yml`, which installed copies of Dinos ASW check to update themselves. Add notes with `npm run release -- "What's new"`.
+`npm version patch` (or `minor` / `major`) bumps the version, commits it and tags it. `npm run release` builds the installer, pushes the code and the tag, and creates the GitHub release with the installer and `latest.yml`, which installed copies of Dinos ASW with automatic updates on check to update themselves. Add notes with `npm run release -- "What's new"`.
 
 You need [Git](https://git-scm.com) and the [GitHub CLI](https://cli.github.com) signed in (`gh auth login`) to the account that owns the repo. To build the installer without publishing it, run `npm run dist` (it ends up in `dist/`).
 
